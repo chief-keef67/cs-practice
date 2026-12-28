@@ -58,7 +58,7 @@ def build_charts(data, by_class_dist, by_decade_score):
     ax.set_xlabel("Возрастная группа (лет)")
     ax.set_ylabel("Средний балл (из 5)")
     ax.grid(True, linestyle="--", alpha=0.5)
-    fig.savefig("charts/1_score_by_age.png", dpi=160, bbox_inches="tight")
+    fig.savefig(CHARTS_DIR / "1_score_by_age.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     # 2. Столбцы — средняя дальность перелёта по классам обслуживания
@@ -71,7 +71,7 @@ def build_charts(data, by_class_dist, by_decade_score):
     ax.set_title("Средняя дальность перелёта по классам")
     ax.set_xlabel("Класс обслуживания")
     ax.set_ylabel("Дистанция (мили)")
-    fig.savefig("charts/2_distance_by_class.png", dpi=160, bbox_inches="tight")
+    fig.savefig(CHARTS_DIR / "2_distance_by_class.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     # 3. Гистограмма — распределение возраста пассажиров
@@ -81,7 +81,7 @@ def build_charts(data, by_class_dist, by_decade_score):
     ax.set_title("Распределение возраста пассажиров")
     ax.set_xlabel("Возраст (лет)")
     ax.set_ylabel("Количество пассажиров")
-    fig.savefig("charts/3_age_hist.png", dpi=160, bbox_inches="tight")
+    fig.savefig(CHARTS_DIR / "3_age_hist.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     # 4. Точечный график (Scatter) — дистанция vs задержка вылета (берем первые 1000 точек для читаемости)
@@ -94,12 +94,12 @@ def build_charts(data, by_class_dist, by_decade_score):
     ax.set_title("Зависимость задержки вылета от дальности рейса (выборка 1000 рейсов)")
     ax.set_xlabel("Дальность перелёта (мили)")
     ax.set_ylabel("Задержка вылета (мин.)")
-    fig.savefig("charts/4_distance_vs_delay.png", dpi=160, bbox_inches="tight")
+    fig.savefig(CHARTS_DIR / "4_distance_vs_delay.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
 
 def main():
     os.makedirs("results", exist_ok=True)
-    data = load_csv("data/source.csv")
+    data = load_csv(CSV_PATH)
 
     # 1. Сколько строк прочитано
     total_rows = len(data)
@@ -127,7 +127,7 @@ def main():
     output = "\n".join(lines)
     print(output)
 
-    with open("results/answers.txt", "w", encoding="utf-8") as f:
+    with open(RESULTS_DIR / "answers.txt", "w", encoding="utf-8") as f:
         f.write(output)
 
     run_numpy_block(data)
