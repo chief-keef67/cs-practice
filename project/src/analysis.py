@@ -89,3 +89,42 @@ def build_charts(data, by_class_dist, by_decade_score):
     ax.set_ylabel("Задержка вылета (мин.)")
     fig.savefig("charts/4_distance_vs_delay.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
+
+def main():
+    os.makedirs("results", exist_ok=True)
+    data = load_csv("data/source.csv")
+
+    # 1. Сколько строк прочитано
+    total_rows = len(data)
+    # 2. Среднее числового столбца (дальность полёта)
+    avg_dist = calc_average(data, "distance")
+    # 3. Категория с самым большим значением (класс с наибольшей средней дистанцией)
+    by_class_dist = group_average(data, "travel_class", "distance")
+    top_class = max(by_class_dist, key=by_class_dist.get)
+    # 4. Значения по порядку (возрастные группы по десятилетиям)
+    by_decade_score = group_average(data, "age_decade", "service_score")
+    # 5. Сравнение двух групп (Business Travel vs Personal Travel по средней оценке сервиса)
+    by_travel_score = group_average(data, "travel_type", "service_score")
+    # 6. Вычисляемое поле (средний индекс бортового сервиса по всем пассажирам)
+    overall_service = calc_average(data, "service_score")
+
+    lines = [
+        f"Строк прочитано из файла: {total_rows}",
+        f"Средняя дальность перелёта: {avg_dist:.2f} миль",
+        f"Класс с самой большой средней дистанцией: {top_class} ({by_class_dist[top_class]:.2f} миль)",
+        f"Средняя оценка сервиса у пассажиров 30-39 лет: {by_decade_score.get(30, 0):.2f} из 5",
+        f"Сравнение целей поездки (оценка сервиса): Business Travel = {by_travel_score.get('Business travel', 0):.2f} vs Personal Travel = {by_travel_score.get('Personal Travel', 0):.2f}",
+        f"Средний индекс бортового сервиса (вычисляемое поле): {overall_service:.2f} из 5"
+    ]
+
+    output = "\n".join(lines)
+    print(output)
+
+    with open("results/answers.txt", "w", encoding="utf-8") as f:
+        f.write(output)
+
+    run_numpy_block(data)
+    build_charts(data, by_class_dist, by_decade_score)
+
+if __name__ == "__main__":
+    main()
