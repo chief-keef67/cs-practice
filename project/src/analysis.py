@@ -1,7 +1,14 @@
 import os
+from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 from load_data import load_csv
+
+# Определяем корневую папку проекта (на уровень выше папки src)
+BASE_DIR = Path(__file__).resolve().parent.parent
+CSV_PATH = BASE_DIR / "data" / "source.csv"
+RESULTS_DIR = BASE_DIR / "results"
+CHARTS_DIR = BASE_DIR / "charts"
 
 def calc_average(rows, field):
     return sum(r[field] for r in rows) / len(rows)
